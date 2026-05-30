@@ -72,7 +72,7 @@ Flags and matching environment variables:
 Build a static-ish local binary:
 
 ```bash
-go build -o comfyui-llamaswap-shim .
+go build -o comfyui-llamaswap-connector .
 ```
 
 ## Docker
@@ -80,14 +80,14 @@ go build -o comfyui-llamaswap-shim .
 Build locally:
 
 ```bash
-docker build -t comfyui-llamaswap-shim .
+docker build -t comfyui-llamaswap-connector .
 ```
 
 Run on a Linux host where ComfyUI and llama-swap are published on the host:
 
 ```bash
 docker run --rm \
-  --name comfyui-llamaswap-shim \
+  --name comfyui-llamaswap-connector \
   --add-host host.docker.internal:host-gateway \
   -p 8190:8190 \
   -e COMFYUI_TARGET=http://host.docker.internal:8188 \
@@ -99,7 +99,7 @@ With the GitHub Actions workflow in this repo, pushes to `main` and `v*` tags
 publish:
 
 ```text
-ghcr.io/<owner>/comfyui-llamaswap-shim
+ghcr.io/adambarbato/comfyui-llamaswap-connector
 ```
 
 ## Example: ComfyUI and llama-swap together
@@ -156,7 +156,7 @@ models:
 
 ### Docker Compose
 
-Example `docker-compose.yaml` for `llama-swap` plus the shim:
+Example `docker-compose.yaml` for `llama-swap` plus the connector:
 
 ```yaml
 services:
@@ -180,8 +180,8 @@ services:
     command:
       - --watch-config
 
-  comfyui-shim:
-    image: ghcr.io/adambarbato/comfyui-llamaswap-shim:latest
+  comfyui-connector:
+    image: ghcr.io/adambarbato/comfyui-llamaswap-connector:latest
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:

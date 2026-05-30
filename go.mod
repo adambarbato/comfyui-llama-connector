@@ -1,3 +1,3 @@
-module comfyui-llamaswap-shim
+module comfyui-llamaswap-connector
 
 go 1.22
